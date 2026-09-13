@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Lizeth ❤️</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --bg-color: #0f172a; 
+            --text-color: #e2e8f0;
+            --accent-color: #f43f5e; 
+            --bts-purple: #7c3aed; /* Morado BTS */
+            --bts-light: #c4b5fd;
+            --code-font: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding-bottom: 50px; 
+            overflow-x: hidden; 
+        }
+
+        .container {
+            max-width: 800px; 
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
+            background: #1e293b;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .terminal-text {
+            font-family: var(--code-font);
+            color: #38bdf8; 
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            background: #00000030;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .heart {
+            font-size: 5rem;
+            animation: beat 1s infinite alternate;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        /* --- ESTILOS DEL ÁLBUM / REPRODUCTOR BTS --- */
+        .bts-album-container {
+            background: linear-gradient(145deg, #1e1b4b, #312e81);
+            border: 2px solid var(--bts-purple);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .bts-album-header {
+            color: var(--bts-light);
+            font-family: var(--code-font);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .bts-player-ui {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .bts-album-art {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #c026d3, var(--bts-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: spin 4s linear infinite;
+            animation-play-state: paused; 
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.6);
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .bts-track-info {
+            text-align: left;
+            flex-grow: 1;
+            min-width: 150px;
+        }
+
+        .bts-track-title {
+            color: #f8fafc;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .bts-track-artist {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .bts-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .bts-btn {
+            background: var(--bts-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .bts-btn:hover {
+            background: #9333ea;
+            box-shadow: 0 0 10px #a855f7;
+            transform: scale(1.1);
+        }
+
+        .bts-playlist {
+            text-align: left;
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 10px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .bts-playlist-item {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .bts-playlist-item:last-child { border-bottom: none; }
+        
+        .bts-playlist-item:hover { background: #334155; }
+        
+        .bts-playlist-item.active {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--bts-light);
+            border-left: 4px solid var(--bts-purple);
+            font-weight: bold;
+        }
+
+        /* --- RESTO DE ESTILOS (CONTADOR, CARTA, GALERÍA) --- */
+        .counter-box {
+            background: #0f172a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px dashed #334155;
+        }
+
+        #timer {
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-family: var(--code-font);
+            color: #ffffff;
+        }
+        
+        .label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .dedication-box {
+            background-color: #27354f;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+            border-left: 4px solid var(--accent-color);
+            text-align: left;
+            font-style: italic;
+            line-height: 1.6;
+            color: #cbd5e1;
+            min-height: 200px; 
+        }
+        
+        .dedication-title {
+            font-family: var(--code-font);
+            color: var(--accent-color);
+            font-weight: bold;
+            font-style: normal;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 1rem;
+            border: 2px solid var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+        }
+
+        .gallery-title {
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #38bdf8;
+            font-family: var(--code-font);
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+            gap: 15px;
+            width: 100%;
+        }
+
+        .photo-frame {
+            background: #1e293b;
+            padding: 5px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1; 
+            cursor: pointer;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05); 
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 4px;
+            display: block;
+        }
+        
+        .photo-tag {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: var(--code-font);
+        }
+
+        .falling-heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: -1; 
+            opacity: 0.6;
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE AUDIO PRINCIPAL OCULTO (CONTROLADO POR JS) -->
+    <audio id="audio-player"></audio>
+
+    <div class="container">
+        <h1>Feliz día de San valentín mi amor </h1>
+        
+        <div class="terminal-text">
+            > User: Lizeth<br>
+            > Role: Admin de mi corazón<br>
+            > Status: Conectados a distancia
+        </div>
+        
+        <p>Dale click aquí >❤️<</p>
+        <div class="heart" onclick="playCurrentTrack()" title="Dale click aquí">❤️</div>
+        <p>Tengo un millón doscientos cincuenta y tres mil cosas por las cuales me gustas...</p>
+
+        <!-- === NUEVO ÁLBUM BTS === -->
+        <div class="bts-album-container">
+            <div class="bts-album-header">
+                <span>💜</span> Playlist Especial para Ti <span>💜</span>
+            </div>
+            
+            <div class="bts-player-ui">
+                <div class="bts-album-art" id="disc-art">🎶</div>
+                
+                <div class="bts-track-info">
+                    <div class="bts-track-title" id="current-title">Cargando...</div>
+                    <div class="bts-track-artist" id="current-artist">...</div>
+                </div>
+                
+                <div class="bts-controls">
+                    <button class="bts-btn" onclick="prevTrack()">⏮</button>
+                    <button class="bts-btn" id="play-pause-btn" onclick="togglePlay()">▶️</button>
+                    <button class="bts-btn" onclick="nextTrack()">⏭</button>
+                </div>
+            </div>
+
+            <div class="bts-playlist" id="playlist-container">
+                <!-- La lista se genera automáticamente con JavaScript -->
+            </div>
+        </div>
+        <!-- ========================= -->
+
+        <div class="counter-box">
+            <p class="label">Tiempo desde que me dijiste "SÍ":</p>
+            <div id="timer">Calculando...</div>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #64748b;">(Desde el 24 de Agosto de 2025)</p>
+        </div>
+
+        <div class="gallery-title">&lt;Nuestra pequeña galería de fotitos&gt;</div>
+        
+       <div class="gallery-container">
+            <div class="photo-frame" onclick="openModal('foto1.jpeg')"><img src="foto1.jpeg" class="photo"><span class="photo-tag">01</span></div>
+            <div class="photo-frame" onclick="openModal('foto2.jpeg')"><img src="foto2.jpeg" class="photo"><span class="photo-tag">02</span></div>
+            <div class="photo-frame" onclick="openModal('foto3.jpeg')"><img src="foto3.jpeg" class="photo"><span class="photo-tag">03</span></div>
+            <div class="photo-frame" onclick="openModal('foto4.jpeg')"><img src="foto4.jpeg" class="photo"><span class="photo-tag">04</span></div>
+            <div class="photo-frame" onclick="openModal('foto5.jpeg')"><img src="foto5.jpeg" class="photo"><span class="photo-tag">05</span></div>
+            <div class="photo-frame" onclick="openModal('foto6.jpeg')"><img src="foto6.jpeg" class="photo"><span class="photo-tag">06</span></div>
+            <div class="photo-frame" onclick="openModal('foto7.jpeg')"><img src="foto7.jpeg" class="photo"><span class="photo-tag">07</span></div>
+            <div class="photo-frame" onclick="openModal('foto8.jpeg')"><img src="foto8.jpeg" class="photo"><span class="photo-tag">08</span></div>
+            <div class="photo-frame" onclick="openModal('foto9.jpeg')"><img src="foto9.jpeg" class="photo"><span class="photo-tag">09</span></div>
+            <div class="photo-frame" onclick="openModal('foto10.jpeg')"><img src="foto10.jpeg" class="photo"><span class="photo-tag">10</span></div>
+            <div class="photo-frame" onclick="openModal('foto11.jpeg')"><img src="foto11.jpeg" class="photo"><span class="photo-tag">11</span></div>
+            <div class="photo-frame" onclick="openModal('foto12.jpeg')"><img src="foto12.jpeg" class="photo"><span class="photo-tag">12</span></div>
+            <div class="photo-frame" onclick="openModal('foto13.jpeg')"><img src="foto13.jpeg" class="photo"><span class="photo-tag">13</span></div>
+            <div class="photo-frame" onclick="openModal('foto14.jpeg')"><img src="foto14.jpeg" class="photo"><span class="photo-tag">14</span></div>
+            <div class="photo-frame" onclick="openModal('foto15.jpeg')"><img src="foto15.jpeg" class="photo"><span class="photo-tag">15</span></div>
+            <div class="photo-frame" onclick="openModal('foto16.jpeg')"><img src="foto16.jpeg" class="photo"><span class="photo-tag">16</span></div>
+            <div class="photo-frame" onclick="openModal('foto17.jpeg')"><img src="foto17.jpeg" class="photo"><span class="photo-tag">17</span></div>
+            <div class="photo-frame" onclick="openModal('foto18.jpeg')"><img src="foto18.jpeg" class="photo"><span class="photo-tag">18</span></div>
+            <div class="photo-frame" onclick="openModal('foto19.jpeg')"><img src="foto19.jpeg" class="photo"><span class="photo-tag">19</span></div>
+            <div class="photo-frame" onclick="openModal('foto20.jpeg')"><img src="foto20.jpeg" class="photo"><span class="photo-tag">20</span></div>
+            <div class="photo-frame" onclick="openModal('foto21.jpeg')"><img src="foto21.jpeg" class="photo"><span class="photo-tag">21</span></div>
+            <div class="photo-frame" onclick="openModal('foto22.jpeg')"><img src="foto22.jpeg" class="photo"><span class="photo-tag">22</span></div>
+            <div class="photo-frame" onclick="openModal('foto23.jpeg')"><img src="foto23.jpeg" class="photo"><span class="photo-tag">23</span></div>
+            <div class="photo-frame" onclick="openModal('foto24.jpeg')"><img src="foto24.jpeg" class="photo"><span class="photo-tag">24</span></div>
+            <div class="photo-frame" onclick="openModal('foto25.jpeg')"><img src="foto25.jpeg" class="photo"><span class="photo-tag">25</span></div>
+            <div class="photo-frame" onclick="openModal('foto26.jpeg')"><img src="foto26.jpeg" class="photo"><span class="photo-tag">26</span></div>
+            <div class="photo-frame" onclick="openModal('foto27.jpeg')"><img src="foto27.jpeg" class="photo"><span class="photo-tag">27</span></div>
+            <div class="photo-frame" onclick="openModal('foto28.jpeg')"><img src="foto28.jpeg" class="photo"><span class="photo-tag">28</span></div>
+            <div class="photo-frame" onclick="openModal('foto29.jpeg')"><img src="foto29.jpeg" class="photo"><span class="photo-tag">29</span></div>
+            <div class="photo-frame" onclick="openModal('foto30.jpeg')"><img src="foto30.jpeg" class="photo"><span class="photo-tag">30</span></div>
+            <div class="photo-frame" onclick="openModal('foto31.jpeg')"><img src="foto31.jpeg" class="photo"><span class="photo-tag">31</span></div>
+            <div class="photo-frame" onclick="openModal('foto32.jpeg')"><img src="foto32.jpeg" class="photo"><span class="photo-tag">32</span></div>
+            <div class="photo-frame" onclick="openModal('foto33.jpeg')"><img src="foto33.jpeg" class="photo"><span class="photo-tag">33</span></div>
+            <div class="photo-frame" onclick="openModal('foto34.jpeg')"><img src="foto34.jpeg" class="photo"><span class="photo-tag">34</span></div>
+            <div class="photo-frame" onclick="openModal('foto35.jpeg')"><img src="foto35.jpeg" class="photo"><span class="photo-tag">35</span></div>
+            <div class="photo-frame" onclick="openModal('foto36.jpeg')"><img src="foto36.jpeg" class="photo"><span class="photo-tag">36</span></div>
+            <div class="photo-frame" onclick="openModal('foto37.jpeg')"><img src="foto37.jpeg" class="photo"><span class="photo-tag">37</span></div>
+            <div class="photo-frame" onclick="openModal('foto38.jpeg')"><img src="foto38.jpeg" class="photo"><span class="photo-tag">38</span></div>
+            <div class="photo-frame" onclick="openModal('foto39.jpeg')"><img src="foto39.jpeg" class="photo"><span class="photo-tag">39</span></div>
+            <div class="photo-frame" onclick="openModal('foto40.jpeg')"><img src="foto40.jpeg" class="photo"><span class="photo-tag">40</span></div>
+            <div class="photo-frame" onclick="openModal('foto41.jpeg')"><img src="foto41.jpeg" class="photo"><span class="photo-tag">41</span></div>
+            <div class="photo-frame" onclick="openModal('foto42.jpeg')"><img src="foto42.jpeg" class="photo"><span class="photo-tag">42</span></div>
+        </div>
+
+        <div class="dedication-box">
+            <span class="dedication-title">// Mensaje para ti:</span>
+            <div id="typewriter-text"></div>
+        </div>
+
+    </div>
+
+    <!-- MODAL FOTOS -->
+    <div id="image-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; justify-content:center; align-items:center; flex-direction:column; cursor:pointer;" onclick="this.style.display='none'">
+        <img id="modal-img" src="" style="max-width:90%; max-height:80vh; border-radius:10px; border: 2px solid var(--accent-color); box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);">
+        <p style="color:white; margin-top:15px; font-family: var(--code-font);">Click en cualquier lado para cerrar</p>
+    </div>
+
+    <script>
+        /* =========================================
+           SISTEMA DE MÚSICA - PLAYLIST TIPO ÁLBUM
+           ========================================= */
+        const tracks = [
+            // IMPORTANTE: Asegúrate de tener estos archivos en tu carpeta o cambia los nombres
+            { title: "Me Gustas (Clásica)", artist: "Santa RM", file: "santa rm - Me Gustas (Clásica).FLAC" },
+            { title: "BTS - Dynamite", artist: "BTS", file: "BTS - Dynamite.mp3" },
+            { title: "BTS - Hooligan", artist: "BTS", file: "BTS - Hooligan.mp3" },
+            { title: "BTS - SWIM", artist: "BTS", file: "BTS - SWIM.mp3" },
+            { title: "BTS - 2.0", artist: "BTS", file: "BTS - 2.0.mp3" },
+            { title: "BTS - they don’t know ’bout us", artist: "BTS", file: "BTS - they don’t know ’bout us.mp3" },
+            { title: "BTS - Butter", artist: "BTS", file: "BTS - Butter.mp3" },
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        
+        const audioPlayer = document.getElementById("audio-player");
+        const playPauseBtn = document.getElementById("play-pause-btn");
+        const discArt = document.getElementById("disc-art");
+        const currentTitle = document.getElementById("current-title");
+        const currentArtist = document.getElementById("current-artist");
+        const playlistContainer = document.getElementById("playlist-container");
+
+        // Cargar lista de reproducción en el HTML
+        function buildPlaylist() {
+            playlistContainer.innerHTML = "";
+            tracks.forEach((track, index) => {
+                const item = document.createElement("div");
+                item.className = "bts-playlist-item" + (index === currentTrackIndex ? " active" : "");
+                item.innerHTML = `<span>${index + 1}. ${track.title}</span> <span>💜</span>`;
+                item.onclick = () => selectTrack(index);
+                playlistContainer.appendChild(item);
+            });
+        }
+
+        // Cargar información de la canción
+        function loadTrack(index) {
+            currentTrackIndex = index;
+            audioPlayer.src = tracks[index].file;
+            currentTitle.textContent = tracks[index].title;
+            currentArtist.textContent = tracks[index].artist;
+            buildPlaylist(); // Refrescar para marcar la canción activa
+        }
+
+        // Seleccionar canción directamente de la lista
+        function selectTrack(index) {
+            loadTrack(index);
+            playTrack();
+        }
+
+        // Botón Play/Pausa
+        function togglePlay() {
+            if (isPlaying) {
+                pauseTrack();
+            } else {
+                playTrack();
+            }
+        }
+
+        function playTrack() {
+            audioPlayer.play();
+            isPlaying = true;
+            playPauseBtn.textContent = "⏸️";
+            discArt.style.animationPlayState = "running";
+        }
+
+        function pauseTrack() {
+            audioPlayer.pause();
+            isPlaying = false;
+            playPauseBtn.textContent = "▶️";
+            discArt.style.animationPlayState = "paused";
+        }
+
+        function nextTrack() {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(currentTrackIndex);
+            playTrack();
+        }
+
+        function prevTrack() {
+            currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentTrackIndex);
+            playTrack();
+        }
+
+        // Clic en el corazón principal de arriba
+        function playCurrentTrack() {
+            if (!isPlaying) {
+                playTrack();
+            }
+        }
+
+        // Pasar a la siguiente cuando termine la actual automáticamente
+        audioPlayer.onended = function() {
+            nextTrack();
+        };
+
+        // Inicializar el reproductor
+        loadTrack(currentTrackIndex);
+
+
+        /* =========================================
+           RESTO DE FUNCIONES (FECHA, CORAZONES, ETC)
+           ========================================= */
+           
+        /* --- CONFIGURACIÓN DE FECHA --- */
+        const startDate = new Date(2025, 7, 24, 0, 0, 0); 
+        function updateTimer() {
+            const now = new Date();
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            let hours = now.getHours() - startDate.getHours();
+            let minutes = now.getMinutes() - startDate.getMinutes();
+            let seconds = now.getSeconds() - startDate.getSeconds();
+
+            if (seconds < 0) { seconds += 60; minutes--; }
+            if (minutes < 0) { minutes += 60; hours--; }
+            if (hours < 0) { hours += 24; days--; }
+            if (days < 0) {
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate(); months--;
+            }
+            if (months < 0) { months += 12; years--; }
+
+            document.getElementById("timer").innerHTML = 
+                `${years} años, ${months} meses, ${days} días, ${hours} h, ${minutes} m, ${seconds} s`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        /* --- VISUALIZADOR DE FOTOS (LIGHTBOX) --- */
+        function openModal(imageSrc) {
+            document.getElementById('modal-img').src = imageSrc;
+            document.getElementById('image-modal').style.display = 'flex';
+        }
+
+        /* --- LLUVIA DE CORAZONES --- */
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💜'; // Cambié los corazones de fondo a morado también
+            heart.classList.add('falling-heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; 
+            heart.style.fontSize = Math.random() * 1.5 + 0.5 + 'rem';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400); 
+
+        /* --- EFECTO MÁQUINA DE ESCRIBIR --- */
+        const textMessage = `"Lizeth, desde aquel 24 de agosto mi vida empezó a sonar de manera distinta 🙂‍↕️, mis días desde entonces empezaron a pintarse con esa bella mirada tuya, con esos ojitos preciosos, con esos labios deliciosos y con todo lo que eres tú mi amor.<br><br>Sé que hoy la distancia pesa, pero quiero que sepas que no hay kilómetros en el mundo que pueda desconectarme de lo que siento por ti, siempre lo diré, conocerte es de los sucesos más bonitos y maravilloros que me pudo pasar, me siento muy afortunado de tenerte en mi vida, mi bella durmiente, mi amor, mi cielo, mi cosita hermosa, mi cosita bien hecha, mi vida, mi bebé, mi todo <3.<br><br>Eres mi persona favorita, contigo descubrí muchos pequeños lujos que la vida me tenía preparado, eres mi paz en el caos, eres la persona en la que más confío, eres mi confidente, y la persona con la que quiero seguir compartiendo mi vida. Gracias por aceptarme y por ser mi compañera. Te extraño mucho y te amo demasiado."<br><br>Atte. Un loco enamorado (Brandon)`;
+        let charIndex = 0;
+        const typingSpeed = 35; 
+        function typeWriter() {
+            if (charIndex < textMessage.length) {
+                if(textMessage.substring(charIndex, charIndex + 4) === "<br>") {
+                    document.getElementById("typewriter-text").innerHTML += "<br>";
+                    charIndex += 4;
+                } else {
+                    document.getElementById("typewriter-text").innerHTML += textMessage.charAt(charIndex);
+                    charIndex++;
+                }
+                setTimeout(typeWriter, typingSpeed);
+            }
+        }
+        setTimeout(typeWriter, 1500); 
+    </script>
+</body>
+</html>
